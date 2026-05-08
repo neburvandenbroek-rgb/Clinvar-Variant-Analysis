@@ -6,9 +6,16 @@ data/external/gnomad_v4_af.tsv.gz
 data/external/gnomad_v4_constraint.tsv
 data/logs/
 
-# Keep reference parser and VCEP list
+# Keep reference parser source files but ignore compiled binaries and temp dirs
 !data/external/reference_parser/
 !data/external/clingen_vcep_genes.tsv
+data/external/reference_parser/ClinVarParser-main/filter
+data/external/reference_parser/ClinVarParser-main/csv_merger
+data/external/reference_parser/ClinVarParser-main/leg/collector
+data/external/reference_parser/ClinVarParser-main/leg/.csv_tmp/
+
+# Reference parser zip (already extracted)
+ClinVarParser-main.zip
 
 # Results (generated — commit only final figures/tables via explicit add)
 results/
