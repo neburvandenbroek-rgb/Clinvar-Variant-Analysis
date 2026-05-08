@@ -1,0 +1,6 @@
+*.csv
+*.vcf
+*.vcf.gz
+*.tsv
+*.tsv.gz
+*.xlsx

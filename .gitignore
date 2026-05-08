@@ -1,0 +1,41 @@
+# Data (large files — never commit raw or interim data)
+data/raw/
+data/interim/
+data/processed/
+data/external/gnomad_v4_af.tsv.gz
+data/external/gnomad_v4_constraint.tsv
+data/logs/
+
+# Keep reference parser and VCEP list
+!data/external/reference_parser/
+!data/external/clingen_vcep_genes.tsv
+
+# Results (generated — commit only final figures/tables via explicit add)
+results/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.so
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Downloaded VCF gz
+*.vcf.gz
+*.vcf
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

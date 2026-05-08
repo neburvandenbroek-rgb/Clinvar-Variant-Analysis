@@ -1,0 +1,69 @@
+ftp:
+  host: "ftp.ncbi.nlm.nih.gov"
+  base_path: "/pub/clinvar/vcf_GRCh38/"
+  # Confirmed from reference ClinVarParser: files live in the /weekly/ subdirectory
+  archive_subdir: "weekly/"
+  filename_pattern: "clinvar_{date}.vcf.gz"
+  start_date: "2020-01-01"
+  end_date: "2026-03-01"
+
+paths:
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  external_dir: "data/external"
+  results_tables_dir: "results/tables"
+  results_figures_dir: "results/figures"
+  logs_dir: "data/logs"
+
+eras:
+  era2_start: "2020-10"   # gnomAD v3.1 release
+  era3_start: "2023-11"   # gnomAD v4.0 release
+
+clinvar:
+  germline_schema_change: "2024-01"
+  # If >5% of variants change macro_state between Dec-2023 and Jan-2024, flag them
+  schema_qc_threshold: 0.05
+
+clingen:
+  vcep_url: "https://search.clinicalgenome.org/api/affiliations?page=0&pagesize=1000&affiliationType=VCEP"
+  vcep_local: "data/external/clingen_vcep_genes.tsv"
+
+gnomad:
+  v4_local: "data/external/gnomad_v4_af.tsv.gz"
+  constraint_url: "https://storage.googleapis.com/gcp-public-data--gnomad/release/4.0/constraint/gnomad.v4.0.constraint_metrics.tsv"
+  constraint_local: "data/external/gnomad_v4_constraint.tsv"
+
+prediction:
+  horizon_months: 24
+  rf_n_estimators: 500
+  xgb_n_estimators: 300
+  bootstrap_iters: 200
+  bootstrap_sample_frac: 0.10
+
+cohort:
+  min_followup_months: 1
+
+review_star_map:
+  "no_assertion_criteria_provided": 0
+  "criteria_provided,_single_submitter": 1
+  "criteria_provided,_multiple_submitters,_no_conflicts": 2
+  "reviewed_by_expert_panel": 3
+  "practice_guideline": 4
+
+# MC SO-term groups used for molecular consequence collapse
+mc_groups:
+  lof:
+    - frameshift_variant
+    - stop_gained
+    - stop_lost
+    - start_lost
+    - splice_donor_variant
+    - splice_acceptor_variant
+  missense:
+    - missense_variant
+  synonymous:
+    - synonymous_variant
+  splice:
+    - splice_region_variant
+  # everything else → "other"
